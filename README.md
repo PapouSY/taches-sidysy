@@ -17,3 +17,5 @@ npx wrangler@4 deploy
 npx wrangler@4 secret put MOT_DE_PASSE   # pour changer le mot de passe
 ```
 Secrets en ligne : `MOT_DE_PASSE`, `SECRET`.
+
+Déploiement automatique : chaque envoi sur la branche `main` (git push) est mis en ligne par Cloudflare (Workers Builds).
