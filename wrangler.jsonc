@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "taches-sidysy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "workers_dev": false,
+  "routes": [{ "pattern": "taches.sidysy.com", "custom_domain": true }],
+  "ai": { "binding": "AI" },
+  "d1_databases": [{ "binding": "DB", "database_name": "taches", "database_id": "40e635a0-d21c-4965-9a68-6580025177f8", "migrations_dir": "migrations" }]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes tâches</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4338ca" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1022" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icone-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mes tâches">
+<link rel="stylesheet" href="/style.css?v=1">
+</head>
+<body>
+<div id="ecran-connexion" class="connexion" hidden>
+  <form id="form-connexion" class="carte-connexion">
+    <img src="/icone.svg" width="64" height="64" alt="">
+    <h1>Mes tâches</h1>
+    <p>Espace privé de Sidy</p>
+    <input type="password" id="mdp" autocomplete="current-password" placeholder="Mot de passe" required>
+    <button class="bouton">Entrer</button>
+    <p class="erreur" id="erreur-connexion" hidden></p>
+  </form>
+</div>
+
+<div id="appli" hidden>
+  <header class="entete">
+    <div class="entete-haut">
+      <div><p class="date" id="date-jour"></p><h1 id="salut">Bonjour Sidy</h1></div>
+      <div class="anneau" id="anneau" title="Progression du jour"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="fond"/><circle cx="22" cy="22" r="18" class="plein" id="anneau-plein"/></svg><b id="anneau-txt">0</b></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <form class="saisie-rapide" id="form-rapide">
+      <span class="etincelle">✨</span>
+      <input id="rapide" autocomplete="off" maxlength="400" placeholder="Ex. : appeler le DAF demain à 10 h, urgent">
+      <button class="envoyer" aria-label="Ajouter">➜</button>
+    </form>
+  </header>
+
+  <main>
+    <div class="outils">
+      <div class="puces" id="filtres-cat"></div>
+      <div class="outils-bas">
+        <div class="puces" id="filtres-prio"></div>
+        <button type="button" class="icone-btn" id="btn-recherche" aria-label="Rechercher">🔎</button>
+      </div>
+      <input type="search" id="recherche" class="recherche" placeholder="Rechercher une tâche…" hidden>
+    </div>
+    <div id="liste"></div>
+    <p class="vide" id="vide" hidden>🎉 Rien à faire pour le moment.<br><small>Ajoutez une tâche avec la barre du haut ou le bouton ＋.</small></p>
+  </main>
+
+  <button class="fab" id="fab" aria-label="Nouvelle tâche">＋</button>
+  <nav class="pied">
+    <button type="button" id="btn-notif">🔔 Rappels</button>
+    <button type="button" id="btn-vider">🧹 Vider les terminées</button>
+    <button type="button" id="btn-deco">⏻ Quitter</button>
+  </nav>
+</div>
+
+<div class="fond-feuille" id="feuille" hidden>
+  <form class="feuille" id="form-tache">
+    <div class="poignee"></div>
+    <h2 id="feuille-titre">Nouvelle tâche</h2>
+    <p class="note-ia" id="note-ia" hidden>✨ Préparée par l'assistant : vérifiez puis enregistrez.</p>
+    <input id="f-titre" required maxlength="200" placeholder="Titre de la tâche">
+    <textarea id="f-desc" rows="2" maxlength="2000" placeholder="Détails (facultatif)"></textarea>
+    <label class="champ-titre">Priorité</label>
+    <div class="segments" id="f-prio"></div>
+    <label class="champ-titre">Catégorie</label>
+    <div class="segments cat" id="f-cat"></div>
+    <div class="deux">
+      <label>Échéance<input type="date" id="f-date"></label>
+      <label>Heure<input type="time" id="f-heure"></label>
+    </div>
+    <div class="raccourcis" id="raccourcis-date"></div>
+    <div class="actions">
+      <button type="button" class="bouton secondaire" id="f-suppr" hidden>🗑️</button>
+      <button type="button" class="bouton secondaire" id="f-annuler">Annuler</button>
+      <button class="bouton">Enregistrer</button>
+    </div>
+  </form>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="/app.js?v=1"></script>
+</body>
+</html>

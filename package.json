@@ -1,0 +1,10 @@
+{
+  "name": "taches-sidysy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes wrangler@4 dev --port 8799 --ip 127.0.0.1",
+    "db:init": "npx --yes wrangler@4 d1 migrations apply taches --local"
+  },
+  "dependencies": { "hono": "4.13.23" }
+}
